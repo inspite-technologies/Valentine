@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #ffc8dd 0%, #ffafcc 50%, #bde0fe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 50px;
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .instagram-handle {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .instagram-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .instagram-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .instagram-username {
+            font-weight: 600;
+            color: #333;
+            font-size: 12px;
+        }
+
+        .instagram-tagline {
+            font-size: 10px;
+            color: #999;
+            text-transform: uppercase;
+        }
+
+        .bear-container {
+            margin: 10px 0 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .bear {
+            width: 120px;
+            height: 120px;
+            background: #E8A87C;
+            border-radius: 50%;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .bear-ear {
+            width: 35px;
+            height: 35px;
+            background: #E8A87C;
+            border-radius: 50%;
+            position: absolute;
+            top: -5px;
+        }
+
+        .bear-ear.left {
+            left: 10px;
+        }
+
+        .bear-ear.right {
+            right: 10px;
+        }
+
+        .bear-face {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .bear-eye {
+            width: 10px;
+            height: 10px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 35px;
+        }
+
+        .bear-eye.left {
+            left: 30px;
+        }
+
+        .bear-eye.right {
+            right: 30px;
+        }
+
+        .bear-nose {
+            width: 8px;
+            height: 6px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .bear-mouth {
+            width: 20px;
+            height: 10px;
+            border: 2px solid #333;
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            position: absolute;
+            top: 54px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .bear-blush {
+            width: 18px;
+            height: 12px;
+            background: #FFB6C1;
+            border-radius: 50%;
+            position: absolute;
+            top: 48px;
+            opacity: 0.6;
+        }
+
+        .bear-blush.left {
+            left: 15px;
+        }
+
+        .bear-blush.right {
+            right: 15px;
+        }
+
+        .heart {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            width: 35px;
+            height: 35px;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 20px;
+            height: 32px;
+            background: #FF1493;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .heart::before {
+            left: 20px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .question {
+            font-family: 'Pacifico', cursive;
+            font-size: 32px;
+            font-weight: 400;
+            color: #FF1493;
+            margin: 15px 0 25px;
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.2);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn {
+            padding: 15px 45px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        .btn-no {
+            background: white;
+            color: #666;
+            border: 2px solid #e0e0e0;
+            position: absolute;
+        }
+
+        .btn-no:hover {
+            background: #f5f5f5;
+        }
+
+        .celebration {
+            display: none;
+            animation: celebrationFade 0.5s ease-in;
+        }
+        
+        @keyframes celebrationFade {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .celebration-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 25px;
+            font-weight: 700;
+            color: #FF1493;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-shadow: 3px 3px 6px rgba(255, 20, 147, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .celebration-gif {
+            width: 220px;
+            height: 220px;
+            border-radius: 15px;
+            margin: 15px auto;
+            object-fit: cover;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 9999;
+            animation: confetti-fall linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .footer-text {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="instagram-handle">
+            
+        </div>
+
+        <div id="initialContent">
+            <div class="bear-container">
+                <div class="bear">
+                    <div class="bear-ear left"></div>
+                    <div class="bear-ear right"></div>
+                    <div class="bear-face">
+                        <div class="bear-eye left"></div>
+                        <div class="bear-eye right"></div>
+                        <div class="bear-nose"></div>
+                        <div class="bear-mouth"></div>
+                        <div class="bear-blush left"></div>
+                        <div class="bear-blush right"></div>
+                    </div>
+                </div>
+                <div class="heart"></div>
+            </div>
+
+            <div class="question">Shuttumani will you be my valentine?</div>
+
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="yesBtn">Yes</button>
+                <button class="btn btn-no" id="noBtn">No</button>
+            </div>
+
+            <div class="footer-text">Please don't break my heart with a 'No' 💔</div>
+        </div>
+
+        <div id="celebrationContent" class="celebration">
+            <div class="bear-container">
+                <div class="bear">
+                    <div class="bear-ear left"></div>
+                    <div class="bear-ear right"></div>
+                    <div class="bear-face">
+                        <div class="bear-eye left"></div>
+                        <div class="bear-eye right"></div>
+                        <div class="bear-nose"></div>
+                        <div class="bear-mouth"></div>
+                        <div class="bear-blush left"></div>
+                        <div class="bear-blush right"></div>
+                    </div>
+                </div>
+                <div class="heart"></div>
+            </div>
+
+            <div class="celebration-text">I KNEW YOU'D SAY YES!🎉</div>
+            
+            <img src="https://media.giphy.com/media/g9582DNuQppxC/giphy.gif" alt="Celebration" class="celebration-gif">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const initialContent = document.getElementById('initialContent');
+        const celebrationContent = document.getElementById('celebrationContent');
+
+        // Make "No" button run away
+        noBtn.addEventListener('mouseenter', () => {
+            const card = document.querySelector('.card');
+            const cardRect = card.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Calculate available space
+            const maxX = cardRect.width - btnRect.width - 100;
+            const maxY = 200;
+            
+            // Random position
+            const randomX = Math.random() * maxX - (maxX / 2);
+            const randomY = (Math.random() * maxY) - 100;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        // Handle "Yes" click
+        yesBtn.addEventListener('click', () => {
+            initialContent.style.display = 'none';
+            celebrationContent.style.display = 'block';
+            
+            // Create confetti
+            createConfetti();
+        });
+
+        function createConfetti() {
+            const colors = ['#FF1493', '#FF69B4', '#FFB6C1', '#FFC0CB', '#87CEEB', '#DDA0DD'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // Prevent clicking on "No" button
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const randomX = (Math.random() - 0.5) * 300;
+            const randomY = (Math.random() - 0.5) * 200;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+    </script>
+</body>
+</html>
